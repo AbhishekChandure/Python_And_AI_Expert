@@ -1,0 +1,20 @@
+[project]
+name = "python-and-ai-expert"
+version = "0.1.0"
+description = "Daily study sessions: Python (Real Python paths), DSA, AI/ML and GenAI."
+requires-python = ">=3.12"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+# Explicit, so a new Ruff release can't change the rules under you:
+# syntax and import errors (E4, E7, E9), pyflakes (F: undefined names, unused imports), bugbear (B).
+# Session py15 (Pythonic code) adds import sorting (I) and more; session py16 adds mypy.
+select = ["E4", "E7", "E9", "F", "B"]
+
+[tool.pytest.ini_options]
+# Put tests in files named test_*.py or *_test.py so CI runs them.
+python_files = ["test_*.py", "*_test.py"]
+addopts = "-q --import-mode=importlib"
