@@ -1,29 +1,29 @@
 import keyword
 import ast
 
+
 def to_number(text: str) -> float | int:
     num_str = text.strip().lower()
     try:
-        if num_str.startswith('0b'):
-            return int(num_str, 2)    # Binary
-        elif num_str.startswith('0o'):
-            return int(num_str, 8)    # Octal
-        elif num_str.startswith('0x'):
-            return int(num_str, 16)   # Hexadecimal
-        elif num_str.isdigit() :
+        if num_str.startswith("0b"):
+            return int(num_str, 2)  # Binary
+        elif num_str.startswith("0o"):
+            return int(num_str, 8)  # Octal
+        elif num_str.startswith("0x"):
+            return int(num_str, 16)  # Hexadecimal
+        elif num_str.isdigit():
             return int(num_str)
         else:
             try:
-                return int(num_str, 0)   # signed: -5, -0x4F
+                return int(num_str, 0)  # signed: -5, -0x4F
             except ValueError:
                 return float(num_str)
     except ValueError as error:
         raise ValueError(f"not a number: {text!r}") from error
 
 
-
-
 LITERALS = {"true": True, "false": False, "null": None, "none": None}
+
 
 def parse_value(text: str):
     text = text.strip()
@@ -34,7 +34,6 @@ def parse_value(text: str):
     except (ValueError, SyntaxError):
         return text
 
-import keyword
 
 def parse_env(lines: list[str]) -> dict:
     grouped = {}
@@ -63,9 +62,9 @@ def split_bill(total_paise: int, people: int) -> list[int]:
         distribute = []
         base = total_paise % people
         split = int(total_paise / people)
-        for i in range(people):
+        for _i in range(people):
             if base:
-                distribute.append(split+1)
+                distribute.append(split + 1)
                 base -= 1
             else:
                 distribute.append(split)

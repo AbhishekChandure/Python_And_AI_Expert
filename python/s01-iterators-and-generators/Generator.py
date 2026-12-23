@@ -3,7 +3,6 @@ from collections.abc import Sequence
 from typing import Self
 
 
-
 class SequenceIterator[T]:
     """Iterate over any sequence by index."""
 
@@ -21,6 +20,7 @@ class SequenceIterator[T]:
         self._index += 1
         return item
 
+
 class TestSequenceIterator(unittest.TestCase):
     def test_yields_all_items(self) -> None:
         self.assertEqual(list(SequenceIterator([1, 2, 3])), [1, 2, 3])
@@ -31,6 +31,7 @@ class TestSequenceIterator(unittest.TestCase):
         self.assertEqual(list(it), [])  # iterators only work once
         with self.assertRaises(StopIteration):
             next(it)
+
 
 if __name__ == "__main__":
     unittest.main()  # finds and runs every TestCase class in the file
