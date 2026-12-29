@@ -62,7 +62,7 @@ def split_bill(total_paise: int, people: int) -> list[int]:
         distribute = []
         base = total_paise % people
         split = int(total_paise / people)
-        for i in range(people):
+        for _i in range(people):
             if base:
                 distribute.append(split+1)
                 base -= 1
