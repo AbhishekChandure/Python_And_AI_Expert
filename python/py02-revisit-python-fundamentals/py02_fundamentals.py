@@ -1,7 +1,6 @@
 import keyword
 import ast
 
-
 def to_number(text: str) -> float | int:
     num_str = text.strip().lower()
     try:
@@ -22,8 +21,9 @@ def to_number(text: str) -> float | int:
         raise ValueError(f"not a number: {text!r}") from error
 
 
-LITERALS = {"true": True, "false": False, "null": None, "none": None}
 
+
+LITERALS = {"true": True, "false": False, "null": None, "none": None}
 
 def parse_value(text: str):
     text = text.strip()
@@ -64,7 +64,7 @@ def split_bill(total_paise: int, people: int) -> list[int]:
         split = int(total_paise / people)
         for _i in range(people):
             if base:
-                distribute.append(split + 1)
+                distribute.append(split+1)
                 base -= 1
             else:
                 distribute.append(split)
